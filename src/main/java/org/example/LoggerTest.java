@@ -67,4 +67,29 @@ public class LoggerTest {
             System.setOut(original);
         }
     }
+    @Test
+    public void testSharedLogHistory() {
+        Logger logger1 = Logger.getInstance();
+        Logger logger2 = Logger.getInstance();
+
+        logger1.log("Повідомлення 1");
+        logger2.log("Повідомлення 2");
+
+        ByteArrayOutputStream output =
+                new ByteArrayOutputStream();
+
+        PrintStream original = System.out;
+        System.setOut(new PrintStream(output));
+
+        try {
+            logger2.showLogs();
+
+            String result = output.toString();
+
+            assertTrue(result.contains("Повідомлення 1"));
+            assertTrue(result.contains("Повідомлення 2"));
+        } finally {
+            System.setOut(original);
+        }
+    }
 }
