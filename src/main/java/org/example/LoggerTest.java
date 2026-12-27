@@ -34,4 +34,14 @@ public class LoggerTest {
         assertDoesNotThrow(() ->
                 logger.log("Тестове повідомлення"));
     }
+    @Test
+    public void testMultipleMessages() {
+        Logger logger = Logger.getInstance();
+
+        assertDoesNotThrow(() -> {
+            logger.log("Перше повідомлення");
+            logger.log("Друге повідомлення");
+            logger.log("Третє повідомлення");
+        });
+    }
 }
