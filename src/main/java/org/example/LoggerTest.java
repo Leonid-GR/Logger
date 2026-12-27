@@ -12,5 +12,13 @@ public class LoggerTest {
 
         assertSame(logger1, logger2);
     }
+    @Test
+    public void testMultipleInstances() {
+        Logger logger1 = Logger.getInstance();
+        Logger logger2 = Logger.getInstance();
+        Logger logger3 = Logger.getInstance();
 
+        assertSame(logger1, logger2);
+        assertSame(logger2, logger3);
+    }
 }
