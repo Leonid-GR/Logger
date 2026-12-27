@@ -1,6 +1,10 @@
 package org.example;
 
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LoggerTest {
@@ -43,5 +47,24 @@ public class LoggerTest {
             logger.log("Друге повідомлення");
             logger.log("Третє повідомлення");
         });
+    }
+    @Test
+    public void testLogOutput() {
+        Logger logger = Logger.getInstance();
+
+        ByteArrayOutputStream output =
+                new ByteArrayOutputStream();
+
+        PrintStream original = System.out;
+        System.setOut(new PrintStream(output));
+
+        try {
+            logger.log("Перевірка логування");
+
+            assertTrue(output.toString()
+                    .contains("Перевірка логування"));
+        } finally {
+            System.setOut(original);
+        }
     }
 }
