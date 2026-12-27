@@ -21,4 +21,11 @@ public class LoggerTest {
         assertSame(logger1, logger2);
         assertSame(logger2, logger3);
     }
+    @Test
+    public void testInstanceNotNull() {
+        Logger logger = Logger.getInstance();
+
+        assertNotNull(logger);
+    }
+
 }
