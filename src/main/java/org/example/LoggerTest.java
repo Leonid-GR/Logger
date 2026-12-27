@@ -27,5 +27,11 @@ public class LoggerTest {
 
         assertNotNull(logger);
     }
+    @Test
+    public void testLogMessage() {
+        Logger logger = Logger.getInstance();
 
+        assertDoesNotThrow(() ->
+                logger.log("Тестове повідомлення"));
+    }
 }
