@@ -1,5 +1,4 @@
-package org.example;
-
+import org.example.Logger;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
